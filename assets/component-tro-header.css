@@ -127,9 +127,9 @@
 }
 
 /* ---------- Desktop navigation ---------- */
-/* Six items + logo + icons must fit a single row from 1350px up; the gap scales with the viewport */
+/* Up to seven items (Ray-Ban Meta sits after Brands) plus logo and icons, one row from 1350px */
 .header__inline-menu .list-menu--inline > li {
-  margin-inline: clamp(0.35rem, 2.6vw - 1.7rem, 0.75rem);
+  margin-inline: clamp(0.15rem, 1.4vw - 1.15rem, 0.65rem);
 }
 
 .header__menu-item {
