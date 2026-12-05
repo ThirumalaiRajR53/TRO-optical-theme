@@ -20,6 +20,9 @@
   assign nav = nav | append: '~Contact Lenses|/collections/contact-lenses|Daily Disposable>/collections/contact-lenses/daily-contact;Monthly>/collections/contact-lenses/monthly;Yearly>/collections/contact-lenses/yearly-contact;Lens Solution>/collections/accessories/lens-solution;Acuvue>/collections/contact-lenses?filter.p.vendor=Acuvue;CooperVision>/collections/contact-lenses?filter.p.vendor=CooperVision;Bausch+Lomb>/collections/contact-lenses?filter.p.vendor=Bausch%2BLomb;Alcon>/collections/contact-lenses?filter.p.vendor=Alcon'
   assign nav = nav | append: '~Reading Glasses|/collections/reading-glasses'
   assign nav = nav | append: '~Brands|/collections/all|brands'
+  if settings.enable_rayban_meta
+    assign nav = nav | append: '~Ray-Ban Meta|/pages/ray-ban-meta'
+  endif
 
   assign brand_vendors = 'IDEE;IRUS;FILA;POLICE;Acuvue;Bausch+Lomb;Celebration;PolyLite;CooperVision;Alcon' | split: ';'
   comment

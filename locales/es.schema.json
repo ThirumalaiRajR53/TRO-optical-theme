@@ -327,6 +327,15 @@
         }
       }
     },
+    "feature_flags": {
+      "name": "Funciones",
+      "settings": {
+        "enable_rayban_meta": {
+          "label": "Activar Ray-Ban Meta",
+          "info": "Muestra el menú Ray-Ban Meta, la página y la redirección cuando el filtro de la marca Ray-Ban no devuelve productos."
+        }
+      }
+    },
     "cards": {
       "name": "Tarjetas de producto",
       "settings": {
@@ -415,6 +424,9 @@
     }
   },
   "sections": {
+    "ray-ban-meta": {
+      "name": "Ray-Ban Meta"
+    },
     "all": {
       "padding": {
         "section_padding_heading": "Relleno de sección",

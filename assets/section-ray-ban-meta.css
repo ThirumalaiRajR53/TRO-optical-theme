@@ -1,0 +1,200 @@
+/* Full-viewport slides. Height is set in JS to the space under the header so one slide fills the screen. */
+.rbm-snap {
+  height: calc(100svh - var(--header-height, 6rem));
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  background: #111;
+}
+
+/* A slide taller than the scroll area would let scrolling rest inside it, so padding stays within the height */
+.rbm-slide {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.rbm-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #111;
+}
+
+.rbm-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 0;
+}
+
+.rbm-bar__inner {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.5rem 0.45rem 1rem;
+  border-radius: var(--tro-r-pill);
+  background: var(--tro-glass-bg-strong);
+  border: 1px solid var(--tro-glass-border);
+  box-shadow: var(--tro-glass-shadow);
+  backdrop-filter: blur(var(--tro-glass-blur));
+  -webkit-backdrop-filter: blur(var(--tro-glass-blur));
+}
+
+.rbm-bar__title,
+.rbm-bar__badge {
+  margin: 0;
+}
+
+.rbm-bar__title {
+  font-size: clamp(0.8rem, 1.6vw, 1rem);
+  font-weight: 600;
+  color: var(--tro-ink);
+  line-height: 1.2;
+}
+
+.rbm-bar__badge {
+  margin-top: 0.1rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tro-gold-deep);
+}
+
+.rbm-buy {
+  flex: none;
+  border: 0;
+  border-radius: var(--tro-r-pill);
+  padding: 0.55rem 1rem;
+  background: var(--tro-ink);
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rbm-buy:hover {
+  background: var(--tro-indigo);
+}
+
+.rbm-callout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 6rem 1.5rem 2rem;
+  text-align: center;
+  background: var(--tro-porcelain);
+  color: var(--tro-ink);
+}
+
+.rbm-callout__kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tro-gold-deep);
+}
+
+.rbm-callout__title {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.rbm-callout__text {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--tro-muted);
+}
+
+.rbm-modal {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(7, 11, 46, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  z-index: -1;
+}
+
+.rbm-modal[open] {
+  opacity: 1;
+  visibility: visible;
+  z-index: 101;
+}
+
+.rbm-modal__panel {
+  position: relative;
+  width: min(26rem, 100%);
+  padding: 2rem 1.5rem 1.5rem;
+  border-radius: var(--tro-r-lg);
+  background: #fff;
+  box-shadow: var(--tro-shadow-float);
+  text-align: center;
+}
+
+.rbm-modal__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  padding: 0.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--tro-ink);
+  cursor: pointer;
+}
+
+.rbm-modal__title {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.rbm-modal__phone {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.rbm-modal__phone a {
+  color: var(--tro-indigo);
+  text-decoration: none;
+}
+
+.rbm-modal__note {
+  margin: 1rem 0 0;
+  color: var(--tro-muted);
+}
+
+.rbm-off {
+  padding: 4rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rbm-snap {
+    scroll-behavior: auto;
+  }
+}
+
+html:has(.rbm-snap),
+body:has(.rbm-snap) {
+  overflow: hidden;
+}

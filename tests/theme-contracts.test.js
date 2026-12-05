@@ -100,7 +100,7 @@ const contracts = {
   "snippets/facets-filter-value.liquid": ["'-mobile-'", "'-no-js'", "facet-checkbox", "mobile-facets__checkbox", "facet-swatch", "facet-shape-icons", "value.param_name"],
   "snippets/facets-price-inputs.liquid": ["<price-range", "-GTE", "-LTE", "field__input", "min_value.param_name", "max_value.param_name"],
   "snippets/facets-quick-filters.liquid": ["filter.p.m.custom.shape", "url_to_add", "url_to_remove", "facet-shape-icons"],
-  "sections/main-collection-product-grid.liquid": ["FacetSortForm", 'id="product-grid"', "ProductCount", "show_shape_quick_filters", "render 'facets-quick-filters'"],
+  "sections/main-collection-product-grid.liquid": ["FacetSortForm", 'id="product-grid"', "ProductCount", "show_shape_quick_filters", "render 'facets-quick-filters'", "enable_rayban_meta", "filter.p.vendor", "Ray-Ban", "/pages/ray-ban-meta"],
   "sections/footer.liquid": ["show_brand_column", "payment_badges", "footer-store__directions", "render 'social-icons'", "enabled_payment_types"],
   "snippets/card-product.liquid": ["card__heading", "quick-add"],
   "sections/header.liquid": ["header-drawer", "cart-icon-bubble", "header__icon--cart", "nav_source", "has_menu"],
@@ -117,10 +117,14 @@ const contracts = {
     "brand-acuvue.svg",
     "/collections/contact-lenses/daily-contact",
     "filter.p.m.custom.shape=Aviator",
+    "enable_rayban_meta",
+    "/pages/ray-ban-meta",
   ],
   "snippets/header-mega-menu.liquid": ["render 'theme-menu', layout: 'desktop'", "nav_source"],
   "snippets/header-drawer.liquid": ["render 'theme-menu', layout: 'drawer'", "nav_source", 'id="menu-drawer"'],
-  "layout/theme.liquid": ["tro-tokens.css", "cart-drawer", "global.min.js", "pubsub.js", "quiz.js", "sections 'header-group'"],
+  "layout/theme.liquid": ["tro-tokens.css", "cart-drawer", "global.min.js", "pubsub.js", "quiz.js", "sections 'header-group'", "page.ray-ban-meta"],
+  "sections/ray-ban-meta.liquid": ["tel:9791020440", "RayBanMetaBuyNow", "ModalClose-", "enable_rayban_meta", "rbm-slide-01.webp", "rbm-slide-16.webp", "Math.floor("],
+  "assets/section-ray-ban-meta.css": ["scroll-snap-type: y mandatory", "scroll-snap-align: start", "scroll-snap-stop: always", "box-sizing: border-box"],
 };
 
 for (const [file, tokens] of Object.entries(contracts)) {
@@ -130,6 +134,15 @@ for (const [file, tokens] of Object.entries(contracts)) {
     assert.deepEqual(missing, [], `${file} is missing: ${missing.join(", ")}`);
   });
 }
+
+test("Ray-Ban Meta slide assets exist", () => {
+  const missing = [];
+  for (let i = 1; i <= 16; i++) {
+    const file = `assets/rbm-slide-${String(i).padStart(2, "0")}.webp`;
+    if (!fs.existsSync(path.join(root, file))) missing.push(file);
+  }
+  assert.deepEqual(missing, []);
+});
 
 test("theme-menu URLs are store-relative and use only known collection handles", () => {
   const src = read("snippets/theme-menu.liquid");

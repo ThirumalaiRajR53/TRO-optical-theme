@@ -391,7 +391,7 @@
       {{ content_for_layout }}
     </main>
 
-    {% unless template == 'page.product-quiz' %}
+    {% unless template == 'page.product-quiz' or template == 'page.ray-ban-meta' %}
       {% sections 'footer-group' %}
     {% endunless %}
 

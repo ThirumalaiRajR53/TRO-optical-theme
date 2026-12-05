@@ -1,0 +1,94 @@
+{{ 'section-ray-ban-meta.css' | asset_url | stylesheet_tag }}
+
+{%- if settings.enable_rayban_meta -%}
+  <div class="rbm-snap" id="RbmSnap">
+    <div class="rbm-bar">
+      <div class="rbm-bar__inner">
+        <div class="rbm-bar__copy">
+          <p class="rbm-bar__title">Ray-Ban Meta AI Prescription glasses</p>
+          <p class="rbm-bar__badge">Authorized Ray-Ban Partner</p>
+        </div>
+        <modal-opener data-modal="#RayBanMetaBuyNow">
+          <button type="button" class="rbm-buy">Buy Now</button>
+        </modal-opener>
+      </div>
+    </div>
+
+    {%- assign slides = 'rbm-slide-01.webp,rbm-slide-02.webp,rbm-slide-03.webp,rbm-slide-04.webp,rbm-slide-05.webp,rbm-slide-06.webp,rbm-slide-07.webp,rbm-slide-08.webp,rbm-slide-09.webp,rbm-slide-10.webp,rbm-slide-11.webp,rbm-slide-12.webp,rbm-slide-13.webp,rbm-slide-14.webp,rbm-slide-15.webp,rbm-slide-16.webp' | split: ',' -%}
+    {%- for file in slides -%}
+      <section class="rbm-slide">
+        <img
+          src="{{ file | asset_url }}"
+          alt="Ray-Ban Meta, slide {{ forloop.index }}"
+          width="1920"
+          height="1080"
+          {% if forloop.first %}
+            fetchpriority="high"
+          {% else %}
+            loading="lazy"
+          {% endif %}
+        >
+      </section>
+      {%- if forloop.first -%}
+        <section class="rbm-slide rbm-callout">
+          <p class="rbm-callout__kicker">Authorized Partner</p>
+          <h2 class="rbm-callout__title">The Rajhan Opticals is an Authorized Partner of Ray-Ban</h2>
+          <p class="rbm-callout__text">Hassle-free maintenance and after-sales service.</p>
+        </section>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <modal-dialog id="RayBanMetaBuyNow" class="rbm-modal">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="RayBanMetaBuyNowTitle"
+      class="rbm-modal__panel"
+      tabindex="-1"
+    >
+      <button id="ModalClose-rbm" type="button" class="rbm-modal__close" aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'icon-close' %}
+      </button>
+      <p class="rbm-callout__kicker">The Rajhan Opticals</p>
+      <h2 id="RayBanMetaBuyNowTitle" class="rbm-modal__title">Buy Ray-Ban Meta</h2>
+      <p class="rbm-modal__phone">
+        <a href="tel:9791020440">9791020440</a>
+      </p>
+      <p class="rbm-modal__note">
+        The Rajhan Opticals is an Authorized Partner of Ray-Ban, guaranteeing hassle-free maintenance and services.
+      </p>
+    </div>
+  </modal-dialog>
+
+  <script>
+    (function () {
+      var el = document.getElementById('RbmSnap');
+      if (!el) return;
+      // Whole pixels only: a fractional height drifts each slide off the snap grid and shows a sliver of the next image.
+      function fit() {
+        var index = el.clientHeight ? Math.round(el.scrollTop / el.clientHeight) : 0;
+        var height = Math.max(Math.floor(window.innerHeight - el.getBoundingClientRect().top), 240);
+        el.style.height = height + 'px';
+        el.scrollTop = index * height;
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      window.addEventListener('load', fit);
+    })();
+  </script>
+{%- else -%}
+  <div class="page-width rbm-off">
+    <h1 class="rbm-off__title">This page isn't available</h1>
+    <p><a href="{{ routes.root_url }}">Back to home</a></p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.ray-ban-meta.name",
+  "tag": "section",
+  "class": "rbm-section",
+  "settings": []
+}
+{% endschema %}

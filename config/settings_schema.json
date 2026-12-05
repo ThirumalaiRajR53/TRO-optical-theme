@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "TRO Optical",
-    "theme_version": "3.4.2",
+    "theme_version": "3.5.2",
     "theme_author": "Thiru",
     "theme_documentation_url": "https://docs.polothemes.com/docs/category/eye-cart-shopify/",
     "theme_support_url": "https://help.polothemes.com/tickets/new"
@@ -1571,6 +1571,18 @@
         "id": "cart_drawer_collection",
         "label": "t:settings_schema.cart.settings.cart_drawer.collection.label",
         "info": "t:settings_schema.cart.settings.cart_drawer.collection.info"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.feature_flags.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_rayban_meta",
+        "label": "t:settings_schema.feature_flags.settings.enable_rayban_meta.label",
+        "info": "t:settings_schema.feature_flags.settings.enable_rayban_meta.info",
+        "default": true
       }
     ]
   }

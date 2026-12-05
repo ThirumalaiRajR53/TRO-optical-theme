@@ -21,7 +21,7 @@ const PAGES = [
   ['product-cl', 'Product: contact lens, toric (power required)'], ['product-cl-spherical', 'Product: contact lens, spherical'],
   ['product-cl-optional', 'Product: contact lens, power optional'], ['product-accessory', 'Product: accessory'], ['product-sunglasses', 'Product: sunglasses'],
   ['cart', 'Cart (frame + lens + contact lens)'], ['cart-empty', 'Cart: empty'], ['search', 'Search results'], ['search-empty', 'Search: no query'],
-  ['blog', 'Blog'], ['article', 'Article'], ['page', 'Page: About us'], ['contact', 'Page: Contact'], ['quiz', 'Frame finder quiz'],
+  ['blog', 'Blog'], ['article', 'Article'], ['page', 'Page: About us'], ['contact', 'Page: Contact'], ['quiz', 'Frame finder quiz'], ['ray-ban-meta', 'Ray-Ban Meta'],
   ['404', '404'], ['login', 'Customer: login'], ['register', 'Customer: register'], ['account', 'Customer: account'], ['list-collections', 'All collections'],
 ];
 

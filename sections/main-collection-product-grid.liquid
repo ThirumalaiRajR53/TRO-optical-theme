@@ -135,6 +135,15 @@
         data-cascade
       >
         {%- if collection.products.size == 0 -%}
+          {%- if settings.enable_rayban_meta and collection.products_count == 0 -%}
+            <script>
+              (function () {
+                var vendors = new URLSearchParams(location.search).getAll('filter.p.vendor');
+                // shortcut: full page load only; a vendor with zero products is not offered as a facet, so AJAX filtering never selects it. Upgrade if Shopify starts returning empty vendors in the facet response.
+                if (vendors.length === 1 && vendors[0] === 'Ray-Ban') location.replace('/pages/ray-ban-meta');
+              })();
+            </script>
+          {%- endif -%}
           <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
             <div class="loading-overlay gradient"></div>
             <div class="title-wrapper center">
