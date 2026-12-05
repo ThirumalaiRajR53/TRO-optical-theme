@@ -1,5 +1,7 @@
 # TRO Optical -- Store Handover & Maintenance Guide
 
+> **Superseded for day-to-day use by [`HANDOVER-GUIDE.md`](HANDOVER-GUIDE.md)**, which reflects the 2026 redesign (code-defined menu, current lens catalogue, corrected metafield units, warehouse and quiz guidance). Where this file disagrees with it, trust `HANDOVER-GUIDE.md`.
+
 **Store:** The Rajhan Opticals (TRO)
 **Established:** 1956 -- "70 Years of Clear Vision"
 **Location:** 65/30, 7th Avenue, Ashok Nagar, Chennai - 600083
