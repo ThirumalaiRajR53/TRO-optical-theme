@@ -1582,7 +1582,7 @@
         "id": "enable_rayban_meta",
         "label": "t:settings_schema.feature_flags.settings.enable_rayban_meta.label",
         "info": "t:settings_schema.feature_flags.settings.enable_rayban_meta.info",
-        "default": false
+        "default": true
       }
     ]
   }
