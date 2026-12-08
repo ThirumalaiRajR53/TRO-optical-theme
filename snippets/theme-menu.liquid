@@ -21,7 +21,7 @@
   assign nav = nav | append: '~Reading Glasses|/collections/reading-glasses'
   assign nav = nav | append: '~Brands|/collections/all|brands'
   if settings.enable_rayban_meta
-    assign nav = nav | append: '~Ray-Ban Meta|/pages/ray-ban-meta'
+    assign nav = nav | append: '~Ray-Ban Meta|/pages/ray-ban-meta||menu-logo-ray-ban-meta.webp'
   endif
 
   assign brand_vendors = 'IDEE;IRUS;FILA;POLICE;Acuvue;Bausch+Lomb;Celebration;PolyLite;CooperVision;Alcon' | split: ';'
@@ -39,6 +39,7 @@
     assign title = parts[0]
     assign url = parts[1]
     assign children_raw = parts[2]
+    assign logo_file = parts[3]
     assign is_brands = false
     assign children = '' | split: ','
     if children_raw == 'brands'
@@ -149,7 +150,12 @@
           href="{{ url }}"
           class="menu-drawer__menu-item list-menu__item link focus-inset{% if is_active %} menu-drawer__menu-item--active{% endif %}"
           {% if is_active %}aria-current="page"{% endif %}>
-          {{ title | escape }}
+          {%- if logo_file != blank -%}
+            <img class="menu-drawer__menu-logo" src="{{ logo_file | asset_url }}" alt="" width="136" height="36">
+            <span class="visually-hidden">{{ title | escape }}</span>
+          {%- else -%}
+            {{ title | escape }}
+          {%- endif -%}
         </a>
       {%- endif -%}
     {%- else -%}
@@ -274,9 +280,14 @@
           class="header__menu-item list-menu__item link link--text focus-inset"
           {% if is_active %}aria-current="page"{% endif %}
         >
-          <span class="header__menu-item--title twcss-font-semibold{% if is_active %} header__active-menu-item{% endif %}">
-            {{- title | escape -}}
-          </span>
+          {%- if logo_file != blank -%}
+            <img class="header__menu-logo{% if is_active %} header__menu-logo--active{% endif %}" src="{{ logo_file | asset_url }}" alt="" width="136" height="36">
+            <span class="visually-hidden">{{ title | escape }}</span>
+          {%- else -%}
+            <span class="header__menu-item--title twcss-font-semibold{% if is_active %} header__active-menu-item{% endif %}">
+              {{- title | escape -}}
+            </span>
+          {%- endif -%}
         </a>
       {%- endif -%}
     {%- endif -%}

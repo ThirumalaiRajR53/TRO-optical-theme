@@ -62,6 +62,11 @@
   .header__inline-menu {
     justify-content: center;
   }
+
+  /* The theme caps header content at 1112px on wide screens, so seven items need the room the column gaps would take */
+  .header {
+    column-gap: 1rem;
+  }
 }
 
 /* ---------- Logo: emblem + wordmark ---------- */
@@ -127,9 +132,9 @@
 }
 
 /* ---------- Desktop navigation ---------- */
-/* Up to seven items (Ray-Ban Meta sits after Brands) plus logo and icons, one row from 1350px */
+/* Up to seven items (Ray-Ban Meta sits after Brands) plus logo and icons, one row from 1350px; the 0.3rem cap is what still fits once the header stops growing at 1400px */
 .header__inline-menu .list-menu--inline > li {
-  margin-inline: clamp(0.15rem, 1.4vw - 1.15rem, 0.65rem);
+  margin-inline: clamp(0.15rem, 1.4vw - 1.15rem, 0.3rem);
 }
 
 .header__menu-item {
@@ -163,6 +168,27 @@ details[open] > .header__menu-item--title::before {
   height: 0.7rem;
   opacity: 0.6;
   transition: transform var(--tro-dur-fast) var(--tro-ease);
+}
+
+/* Black logo tile for items that set a logo in theme-menu.liquid; the tile itself marks the item, so no underline */
+.header__menu-logo {
+  display: block;
+  height: 2.25rem;
+  width: auto;
+  border-radius: 6px;
+  transition: box-shadow var(--tro-dur-fast) var(--tro-ease);
+}
+
+.header__menu-logo--active,
+.header__menu-item:hover .header__menu-logo {
+  box-shadow: 0 0 0 1.5px var(--tro-gold);
+}
+
+/* Between 1350px and 1439px the seven items only fit one row with a shorter logo; shortcut: fixed breakpoint, so a longer menu label needs this band revisited */
+@media screen and (min-width: 1350px) and (max-width: 1439px) {
+  .header__menu-logo {
+    height: 1.5rem;
+  }
 }
 
 /* ---------- Icons ---------- */

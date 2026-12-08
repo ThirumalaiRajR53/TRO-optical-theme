@@ -145,6 +145,14 @@ details[open].menu-opening>.menu-drawer__submenu {
   padding-right: 5.2rem;
 }
 
+/* Same black logo tile as the desktop menu (header__menu-logo) */
+.menu-drawer__menu-logo {
+  display: block;
+  height: 2.25rem;
+  width: auto;
+  border-radius: 6px;
+}
+
 .no-js .menu-drawer__menu-item .icon-caret {
   right: 3rem;
 }

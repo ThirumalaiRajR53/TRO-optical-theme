@@ -119,6 +119,10 @@ const contracts = {
     "filter.p.m.custom.shape=Aviator",
     "enable_rayban_meta",
     "/pages/ray-ban-meta",
+    "menu-logo-ray-ban-meta.webp",
+    "header__menu-logo",
+    "menu-drawer__menu-logo",
+    "visually-hidden",
   ],
   "snippets/header-mega-menu.liquid": ["render 'theme-menu', layout: 'desktop'", "nav_source"],
   "snippets/header-drawer.liquid": ["render 'theme-menu', layout: 'drawer'", "nav_source", 'id="menu-drawer"'],
@@ -135,12 +139,9 @@ for (const [file, tokens] of Object.entries(contracts)) {
   });
 }
 
-test("Ray-Ban Meta slide assets exist", () => {
-  const missing = [];
-  for (let i = 1; i <= 16; i++) {
-    const file = `assets/rbm-slide-${String(i).padStart(2, "0")}.webp`;
-    if (!fs.existsSync(path.join(root, file))) missing.push(file);
-  }
+test("Ray-Ban Meta slide and menu logo assets exist", () => {
+  const files = [...Array.from({ length: 16 }, (_, i) => `assets/rbm-slide-${String(i + 1).padStart(2, "0")}.webp`), "assets/menu-logo-ray-ban-meta.webp"];
+  const missing = files.filter((file) => !fs.existsSync(path.join(root, file)));
   assert.deepEqual(missing, []);
 });
 
